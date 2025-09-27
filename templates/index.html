@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Disease Prediction Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 10px;
+            background-color: #e74c3c;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #c0392b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Cardiovascular Disease Prediction</h2>
+        <form action="/predict" method="POST">
+            <label for="age">Age:</label>
+            <input type="number" id="age" name="age" required>
+
+            <label for="sex">Sex (0 = female, 1 = male):</label>
+            <select id="sex" name="sex" required>
+                <option value="0">Female</option>
+                <option value="1">Male</option>
+            </select>
+
+            <label for="cp">Chest Pain Type (0-3):</label>
+            <input type="number" id="cp" name="cp" min="0" max="3" required>
+
+            <label for="trestbps">Resting Blood Pressure:</label>
+            <input type="number" id="trestbps" name="trestbps" required>
+
+            <label for="chol">Cholesterol:</label>
+            <input type="number" id="chol" name="chol" required>
+
+            <label for="fbs">Fasting Blood Sugar > 120 mg/dl (0 = No, 1 = Yes):</label>
+            <select id="fbs" name="fbs" required>
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </select>
+
+            <label for="restecg">Resting ECG (0-2):</label>
+            <input type="number" id="restecg" name="restecg" min="0" max="2" required>
+
+            <label for="thalach">Maximum Heart Rate Achieved:</label>
+            <input type="number" id="thalach" name="thalach" required>
+
+            <label for="exang">Exercise Induced Angina (0 = No, 1 = Yes):</label>
+            <select id="exang" name="exang" required>
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </select>
+
+            <label for="oldpeak">ST Depression Induced by Exercise:</label>
+            <input type="number" step="0.1" id="oldpeak" name="oldpeak" required>
+
+            <label for="slope">Slope of the Peak Exercise ST Segment (0-2):</label>
+            <input type="number" id="slope" name="slope" min="0" max="2" required>
+
+            <label for="ca">Number of Major Vessels (0-3) Colored by Fluoroscopy:</label>
+            <input type="number" id="ca" name="ca" min="0" max="3" required>
+
+            <label for="thal">Thalassemia (1 = Normal, 2 = Fixed Defect, 3 = Reversable Defect):</label>
+            <select id="thal" name="thal" required>
+                <option value="1">Normal</option>
+                <option value="2">Fixed Defect</option>
+                <option value="3">Reversable Defect</option>
+            </select>
+
+            <input type="submit" value="Predict">
+        </form>
+        {% if prediction_text %}
+        <h3 style="text-align:center; color: #e74c3c;">{{ prediction_text }}</h3>
+        {% endif %}
+    </div>
+</body>
+</html>
